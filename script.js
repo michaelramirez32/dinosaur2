@@ -3,12 +3,21 @@ const captions = ["", " ", "", "", " ", "", " ", "","","","",""];
 const photos = captions.map((c, i) => ({ src: `photos/pic${i + 1}.jpg`, caption: c }));
 
 // ===== SULAT =====
+// ===== SULAT =====
 const message = [
-    "Happy New Year, Dinosaur!",
-    "Sana mapuno ang 2027 mo ng happiness, peace, and beautiful moments, just like you. yieeeee",
-    "May this new year bring you more blessings and good health, pati na rin kina nanay at tatay.",
-    "Always remember to enjoy lang, kahit ano pa ang lumabas na grades sa portal HAHAHAHAHAHA.",
-    "yun lang, happy new year ulit, penge pa-new year."
+    "Happy New Year, Dinosaur! 🦖❤️",
+
+    "I just want to say thank you for being part of my year. Hindi mo man napapansin, pero you've made a lot of my days better and given me more reasons to smile. I'm really thankful sa lahat ng conversations natin, every laugh, and even sa mga simpleng moments na naging memorable para sa akin. I appreciate every moment na nakasama kita, kahit sa simpleng usapan lang.",
+
+    "As the new year begins, I wish you happiness, good health, and more blessings. Sana laging healthy sina Nanay at Tatay, and I also wish na maging successful ka sa lahat ng ginagawa mo. Sana matupad mo lahat ng goals and dreams mo, and I hope this year gives you more chances to do the things that make you happy. Whatever problems or challenges na dumating sa'yo, sana kayanin mo lahat. And if ever nahihirapan ka sa mga subjects natin or may lessons kang hindi maintindihan, nandito lang ako para tulungan at turuan ka. Don't hesitate to ask me whenever you need help. Tutulungan kita sa abot ng makakaya ko. HAHAHAHA.",
+
+    "Whatever happens, I'm really glad na nakilala kita. Alam mo naman na masungit ako, hehehe, and hindi rin ako masyadong magaling mag-express ng feelings or appreciation. Pero I hope you know na I genuinely appreciate you and I'm happy na naging part ka ng year ko. Sana kahit papaano, naging good part din ako ng taon mo.",
+
+    "And about all those compliments na sinasabi ko sa'yo, like \"maganda ka\" and \"cute ka,\" I hope you know na totoo lahat ng 'yon. Baka akala mo inaasar lang kita or joke lang lahat, pero hindi talaga. I mean every compliment I give you. Hindi ako basta-basta nagsasabi ng gano'n kung hindi ko naman talaga iniisip. HAHAHAHA. Lahat ng 'yon sincere at galing sakin bilang kaibigan mo. Kaibigan? Kaibigan. HAHAHAHAHA.",
+
+    "Thank you ulit for being part of my year. I hope marami pa tayong maging memories, random conversations, and tawanan this coming year. Sana maging maganda ang takbo ng taon mo and always remember na you deserve good things too.",
+
+    "Yun lang naman. Happy New Year ulit sa'yo, Dinosaur! Always take care! ❤️"
 ];
 
 const $ = id => document.getElementById(id);
