@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para kay Ashley</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<section class="scene on" id="s-start">
+    <img class="dino" src="image.jpg" alt="Dinosaur">
+    <h1>Psst, Ashley…</h1>
+    <p>May pasabog ako sa'yo. Ready ka na?</p>
+    <div class="row">
+        <button class="gold" id="yes">Ready na!</button>
+        <button class="ghost" id="no">Ayoko</button>
+    </div>
+</section>
+
+<section class="scene" id="s-count">
+    <div id="count"></div>
+</section>
+
+<section class="scene low" id="s-boom">
+    <h1>Happy New Year!</h1>
+    <button class="gold" id="to-letter">May sulat ka 💌</button>
+</section>
+
+<section class="scene" id="s-letter">
+    <article class="paper">
+        <h2>Dear Ashley,</h2>
+        <div id="letter"></div>
+    </article>
+    <button class="gold" id="to-album" hidden>Meron pa! 📸</button>
+</section>
+
+<section class="scene" id="s-album">
+    <h2>Napaka ganda mo talaga!</h2>
+    <div class="deck" id="deck"></div>
+    <p>I-swipe o i-tap ang picture</p>
+    <button class="gold" id="to-end">Last na 'to🎁</button>
+</section>
+
+<section class="scene" id="s-end">
+    <div class="wall" id="wall"></div>
+    <h1>Sa 2027, ikaw pa rin ang favorite kong dinosaur 🦖<br>Sana ako pa rin ang favorite mo...</h1>
+    <button class="ghost" id="again">Ulitin</button>
+</section>
+
+<div class="pop-up" id="popup" role="dialog" aria-modal="true" hidden>
+    <div class="box">
+        <img src="popup.jpg" alt="Cute na dinosaur">
+        <h2>Maliii ka!</h2>
+        <p>Bakit ayaw mo mahal kong dinosaur?🥺</p>
+        <button class="gold" id="back">Sige, ulit</button>
+    </div>
+</div>
+
+<div class="pop-up" id="confirm" role="dialog" aria-modal="true" hidden>
+    <div class="box">
+        <img src="popup2.jpg" alt="Cute na dinosaur">
+        <h2>Stopp, Sure ka naba sakin?</h2>
+        <div class="row" style="justify-content:center;margin-top:14px">
+            <button class="gold" id="sure">Oo, sure!</button>
+            <button class="ghost" id="wait">Teka lang</button>
+        </div>
+    </div>
+</div>
+ 
+<audio id="music" src="All I Want for Christmas Is You.mp3" loop preload="auto"></audio>
+<script src="script.js"></script>
+</body>
+</html>
