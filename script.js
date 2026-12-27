@@ -3,7 +3,6 @@ const captions = ["", " ", "", "", " ", "", " ", "","","","",""];
 const photos = captions.map((c, i) => ({ src: `photos/pic${i + 1}.jpg`, caption: c }));
 
 // ===== SULAT =====
-// ===== SULAT =====
 const message = [
     "Happy New Year, Dinosaur! 🦖❤️",
 
@@ -23,6 +22,31 @@ const message = [
 const $ = id => document.getElementById(id);
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const go = id => document.querySelectorAll(".scene").forEach(s => s.classList.toggle("on", s.id === id));
+
+// SCROLL BAR SA GILID
+const box = $("s-letter");
+const slider = document.createElement("input");
+slider.type = "range";
+slider.id = "scroller";
+slider.setAttribute("aria-label", "I-scroll ang sulat");
+slider.value = 0;
+slider.hidden = true;
+document.body.appendChild(slider);
+
+function sync() {
+    slider.max = Math.max(box.scrollHeight - box.clientHeight, 0);
+    slider.value = box.scrollTop;
+}
+slider.oninput = () => box.scrollTop = slider.value;
+box.addEventListener("scroll", sync);
+addEventListener("resize", sync);
+
+// sumusunod lang pababa kung nasa dulo ka
+const atBottom = () => box.scrollHeight - box.scrollTop - box.clientHeight < 40;
+function follow(yes) {
+    if (yes) box.scrollTop = box.scrollHeight;
+    sync();
+}
 
 // FIREWORKS
 const cv = $("fx"), ctx = cv.getContext("2d");
@@ -106,18 +130,23 @@ $("sure").onclick = async () => {
 $("to-letter").onclick = async () => {
     clearInterval(party);
     go("s-letter");
+    slider.hidden = false;
     await wait(700);
     for (const line of message) {
         const p = document.createElement("p");
+        let stick = atBottom();
         $("letter").appendChild(p);
+        follow(stick);
         for (const ch of line) {
+            stick = atBottom();
             p.textContent += ch;
-            $("s-letter").scrollTop = $("s-letter").scrollHeight;
+            follow(stick);
             await wait(28);
         }
     }
+    const stick = atBottom();
     $("to-album").hidden = false;
-    $("s-letter").scrollTop = $("s-letter").scrollHeight;
+    follow(stick);
 };
 
 // STACK NG PICTURES
@@ -157,7 +186,7 @@ deck.onpointerup = async e => {
     busy = false;
 };
 
-$("to-album").onclick = () => go("s-album");
+$("to-album").onclick = () => { slider.hidden = true; go("s-album"); };
 $("to-end").onclick = () => {
     go("s-end");
     for (let i = 0; i < 8; i++) setTimeout(burst, i * 300);
