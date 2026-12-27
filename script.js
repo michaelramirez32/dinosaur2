@@ -24,7 +24,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 const go = id => document.querySelectorAll(".scene").forEach(s => s.classList.toggle("on", s.id === id));
 
 // SCROLL BAR SA GILID
-const box = $("s-letter");
+const box = document.querySelector(".paper");
 const slider = document.createElement("input");
 slider.type = "range";
 slider.id = "scroller";
@@ -36,6 +36,11 @@ document.body.appendChild(slider);
 function sync() {
     slider.max = Math.max(box.scrollHeight - box.clientHeight, 0);
     slider.value = box.scrollTop;
+    // itabi ang scroll bar sa papel
+    const r = box.getBoundingClientRect();
+    slider.style.top = r.top + "px";
+    slider.style.height = r.height + "px";
+    slider.style.left = r.right + 2 + "px";
 }
 slider.oninput = () => box.scrollTop = slider.value;
 box.addEventListener("scroll", sync);
