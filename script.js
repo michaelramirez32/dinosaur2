@@ -12,7 +12,7 @@ const message = [
 
     "Whatever happens, I'm really glad na nakilala kita. Alam mo naman na masungit ako, hehehe, and hindi rin ako masyadong magaling mag-express ng feelings or appreciation. Pero I hope you know na I genuinely appreciate you and I'm happy na naging part ka ng year ko. Sana kahit papaano, naging good part din ako ng taon mo.",
 
-    "And about all those compliments na sinasabi ko sa'yo, like \"maganda ka\" and \"cute ka,\" I hope you know na totoo lahat ng 'yon. Baka akala mo inaasar lang kita or joke lang lahat, pero hindi talaga. I mean every compliment I give you. Hindi ako basta-basta nagsasabi ng gano'n kung hindi ko naman talaga iniisip. HAHAHAHA. Lahat ng 'yon sincere at galing sakin bilang kaibigan mo. Kaibigan? Kaibigan. HAHAHAHAHA.",
+    "And about all those compliments na sinasabi ko sa'yo, like \"maganda ka\" and \"cute ka,\" I hope you know na totoo lahat ng 'yon. Baka akala mo inaasar lang kita or joke lang lahat, pero hindi talaga. I mean every compliment I give you. Hindi ako basta-basta nagsasabi ng gano'n kung hindi ko naman talaga iniisip.",
 
     "Thank you ulit for being part of my year. I hope marami pa tayong maging memories, random conversations, and tawanan this coming year. Sana maging maganda ang takbo ng taon mo and always remember na you deserve good things too.",
 
