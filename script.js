@@ -13,7 +13,6 @@ const message = [
     "Whatever happens, I'm really glad na nakilala kita. Alam mo naman na masungit ako, hehehe, and hindi rin ako masyadong magaling mag-express ng feelings or appreciation. Pero I hope you know na I genuinely appreciate you and I'm happy na naging part ka ng year ko. Sana kahit papaano, naging good part din ako ng taon mo.",
 
     "And about all those compliments na sinasabi ko sa'yo, like \"maganda ka\" and \"cute ka,\" I hope you know na totoo lahat ng 'yon. Baka akala mo inaasar lang kita or joke lang lahat, pero hindi talaga. I mean every compliment I give you. Hindi ako basta-basta nagsasabi ng gano'n kung hindi ko naman talaga iniisip.",
-
     "Thank you ulit for being part of my year. I hope marami pa tayong maging memories, random conversations, and tawanan this coming year. Sana maging maganda ang takbo ng taon mo and always remember na you deserve good things too.",
 
     "Yun lang naman. Happy New Year ulit sa'yo, Dinosaur! Always take care! ❤️"
@@ -105,6 +104,12 @@ function draw() {
 }
 draw();
 
+// KANTA SA SIMULA HANGGANG SULAT
+// bawal ang autoplay sa phone, kaya sa unang tap ito magsisimula kung na-block
+$("music").play().catch(() => {
+    document.addEventListener("click", () => $("music").play().catch(() => {}), { once: true });
+});
+
 // FLOW
 $("no").onclick = () => $("popup").hidden = false;
 $("back").onclick = () => $("popup").hidden = true;
@@ -191,7 +196,17 @@ deck.onpointerup = async e => {
     busy = false;
 };
 
-$("to-album").onclick = () => { slider.hidden = true; go("s-album"); };
+// KANTA PARA SA PICTURES (palitan ang pangalan ng file kung iba)
+const song2 = new Audio("lany.mp3");
+song2.loop = true;
+song2.preload = "auto";
+
+$("to-album").onclick = () => {
+    slider.hidden = true;
+    $("music").pause();
+    song2.play().catch(() => {});
+    go("s-album");
+};
 $("to-end").onclick = () => {
     go("s-end");
     for (let i = 0; i < 8; i++) setTimeout(burst, i * 300);
