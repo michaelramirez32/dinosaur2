@@ -104,11 +104,11 @@ function draw() {
 }
 draw();
 
-// KANTA SA SIMULA HANGGANG SULAT
-// bawal ang autoplay sa phone, kaya sa unang tap ito magsisimula kung na-block
-$("music").play().catch(() => {
-    document.addEventListener("click", () => $("music").play().catch(() => {}), { once: true });
-});
+// KANTA: sinusubukang patugtugin sa bawat tap (para sa Messenger)
+let current = $("music");
+const playNow = () => { if (current.paused) current.play().catch(() => {}); };
+["touchend", "click"].forEach(t => document.addEventListener(t, playNow));
+playNow();
 
 // FLOW
 $("no").onclick = () => $("popup").hidden = false;
@@ -119,7 +119,7 @@ $("wait").onclick = () => $("confirm").hidden = true;
 
 $("sure").onclick = async () => {
     $("confirm").hidden = true;
-    $("music").play().catch(() => {});
+    playNow();
     go("s-count");
     for (const n of [3, 2, 1]) {
         const c = $("count");
@@ -204,7 +204,8 @@ song2.preload = "auto";
 $("to-album").onclick = () => {
     slider.hidden = true;
     $("music").pause();
-    song2.play().catch(() => {});
+    current = song2;
+    playNow();
     go("s-album");
 };
 $("to-end").onclick = () => {
